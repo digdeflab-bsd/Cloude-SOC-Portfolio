@@ -1,0 +1,15 @@
+# robots.txt
+# ===========
+# Tells search engine crawlers (Googlebot, Bingbot, etc.) what they are
+# allowed to index. For a portfolio site, we want everything indexed.
+#
+# User-agent: * means "applies to ALL crawlers"
+# Disallow: (empty) means "nothing is blocked — crawl everything"
+# Sitemap: tells crawlers where to find the sitemap for faster indexing
+
+User-agent: *
+Disallow:
+Sitemap: https://your-domain-here.com/sitemap.xml
+
+# IMPORTANT: Replace "your-domain-here.com" with your actual domain
+# before deploying (e.g. digdeflab.pages.dev or your custom domain)

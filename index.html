@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<!--
+  SOC Analyst Portfolio – index.html
+  ===================================
+  PURPOSE      : Personal cybersecurity portfolio for SOC Analyst job applications
+  AUTHOR       : DigDefLab
+  ENVIRONMENT  : Static site – no server-side code, safe for Cloudflare Pages
+  SECURITY     : CSP meta tag included; no inline event handlers; no eval(); no sensitive data
+  LAST UPDATED : 2025
+
+  STRUCTURE:
+    1. <head>    – metadata, fonts, CSS link, CSP meta tag
+    2. <nav>     – sticky top navigation bar
+    3. #home     – hero section with typewriter headline
+    4. #about    – background and transition story
+    5. #skills   – grouped skill cards
+    6. #learning – current learning journey
+    7. #projects – lab project cards grouped by category
+    8. #contact  – contact links
+    9. <footer>  – copyright
+   10. <script>  – link to script.js (no inline JS)
+-->
+<html lang="en">
+
+<head>
+  <!-- =====================================================================
+       META: Character set + viewport ensure text renders correctly on all
+       devices including mobile. lang="en" helps screen readers.
+       ===================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="SOC Analyst portfolio – security monitoring, threat detection, SIEM, Active Directory, and home lab projects." />
+
+  <!-- =====================================================================
+       SECURITY: Content Security Policy (CSP)
+       CSP = Content Security Policy. It tells the browser which sources of
+       scripts, styles, images, and fonts are allowed to load on this page.
+       This prevents Cross-Site Scripting (XSS) attacks where an attacker
+       tries to inject malicious scripts into your page.
+
+       default-src 'self'       → only load resources from your own domain
+       script-src 'self'        → only your own JS files allowed (no inline scripts)
+       style-src 'self' fonts.googleapis.com → your CSS + Google Fonts CSS
+       font-src fonts.gstatic.com            → Google Fonts actual font files
+       img-src 'self' data:                  → your own images + base64 data URIs
+       connect-src 'none'                    → no API calls from the browser
+       object-src 'none'                     → blocks Flash/plugins (legacy attack surface)
+       base-uri 'self'                        → prevents base tag hijacking
+       form-action 'none'                     → no form submissions (static site)
+       ===================================================================== -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+
+  <!-- =====================================================================
+       TITLE: What appears on the browser tab
+       ===================================================================== -->
+  <title>DigDefLab | SOC Analyst Portfolio</title>
+
+  <!-- =====================================================================
+       FONTS: Loaded from Google Fonts (allowed by CSP above)
+       Inter        = clean, professional body text (used by GitHub, Linear, etc.)
+       JetBrains Mono = monospace font; gives technical/terminal aesthetic for
+                        code-like labels and section markers — a deliberate design choice
+       ===================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- =====================================================================
+       CSS: All styles live in /css/styles.css (separate file = better security,
+       easier maintenance, and required by our CSP — no inline styles)
+       ===================================================================== -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- ===================================================================
+       NAVIGATION: Sticky top nav that stays visible while scrolling.
+       Uses semantic <nav> element for accessibility and screen readers.
+       The hamburger menu (#nav-toggle) activates on mobile viewports.
+       =================================================================== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+
+      <!-- Logo / brand mark — links back to top of page -->
+      <a href="#home" class="nav-logo" aria-label="Go to home section">
+        <!-- The angle brackets and slash are a visual nod to terminal/code syntax -->
+        <span class="mono">&lt;</span>DigDefLab<span class="mono">/&gt;</span>
+      </a>
+
+      <!-- Hamburger button — visible only on mobile (controlled by CSS) -->
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+        aria-label="Open navigation menu">
+        <!-- Three spans create the classic three-line hamburger icon via CSS -->
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation links list -->
+      <ul class="nav-menu" id="nav-menu" role="list">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#learning" class="nav-link">Learning</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================================================================
+       HERO / HOME SECTION
+       The first thing visitors see. Contains:
+       - A monospace "status line" — looks like a terminal prompt/log entry
+       - An animated typewriter headline (controlled by script.js)
+       - A value proposition paragraph
+       - Two call-to-action buttons
+       =================================================================== -->
+  <section id="home" class="hero" aria-label="Introduction">
+    <div class="hero-content">
+
+      <!-- Status line: mimics a security log timestamp — design signature element -->
+      <div class="hero-status" aria-hidden="true">
+        <!-- aria-hidden="true" means screen readers skip this decorative element -->
+        <span class="status-dot"></span>
+        <span class="mono status-text">SOC_ANALYST :: MONITORING :: ACTIVE</span>
+      </div>
+
+      <!-- Main headline — text is injected by the typewriter animation in script.js -->
+      <!-- The id="typewriter" is the hook script.js uses to find this element -->
+      <h1 class="hero-title">
+        <span id="typewriter"></span>
+        <!-- The cursor blinks via CSS animation — no JS needed for the blink itself -->
+        <span class="cursor" aria-hidden="true">|</span>
+      </h1>
+
+      <!-- Value proposition — who you are in one paragraph -->
+      <p class="hero-subtitle">
+        Security-focused professional with 5+ years in physical security — surveillance, access control,
+        and incident reporting. Now building hands-on cybersecurity skills through home lab projects:
+        Active Directory, SIEM investigations, network analysis, vulnerability management, and malware analysis.
+        Focused on threat detection and Security Operations Center environments.
+      </p>
+
+      <!-- CTA buttons: primary takes them to projects, secondary to contact -->
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Lab Projects</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+      </div>
+
+      <!-- Certification badges — quick credibility signals for recruiters -->
+      <div class="cert-badges" aria-label="Certifications">
+        <span class="badge">CompTIA Security+</span>
+        <span class="badge">CompTIA CySA+</span>
+      </div>
+
+    </div>
+
+    <!-- Decorative background grid — pure CSS, no content, screen readers ignore it -->
+    <div class="hero-bg-grid" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===================================================================
+       ABOUT SECTION
+       Tells the story of your background and transition to cybersecurity.
+       Split into three thematic blocks for scanability.
+       =================================================================== -->
+  <section id="about" class="section" aria-label="About me">
+    <div class="container">
+
+      <!-- Section header — consistent pattern used across all sections -->
+      <div class="section-header">
+        <span class="section-tag mono">01 // about</span>
+        <h2 class="section-title">Who I Am</h2>
+      </div>
+
+      <!-- Three about cards in a responsive grid -->
+      <div class="about-grid">
+
+        <div class="about-card">
+          <div class="about-icon" aria-hidden="true">🛡️</div>
+          <h3>Physical Security Background</h3>
+          <p>
+            Five years working in physical security: monitoring environments, identifying suspicious activity,
+            documenting incidents, controlling access, and responding to security events. This built a
+            security-first mindset — vigilance, situational awareness, and structured incident reporting.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-icon" aria-hidden="true">🔬</div>
+          <h3>Cybersecurity Transition</h3>
+          <p>
+            To build practical cybersecurity skills, I built a home lab environment where I work with
+            Windows Server, Active Directory, Linux systems, SIEM platforms, network analysis tools,
+            vulnerability scanners, and malware analysis platforms.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-icon" aria-hidden="true">🎯</div>
+          <h3>Security Mindset</h3>
+          <p>
+            Whether protecting physical or digital environments, the objective is the same: identify threats,
+            investigate activity, document findings, and protect people, systems, and data. I apply attention
+            to detail and disciplined investigation habits to cybersecurity operations.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SKILLS SECTION
+       Grouped skill categories displayed as cards with individual skill tags.
+       Groups reflect real SOC analyst competency areas — not generic lists.
+       =================================================================== -->
+  <section id="skills" class="section section-alt" aria-label="Skills">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-tag mono">02 // skills</span>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+
+      <!-- Skills grid — each card is one competency category -->
+      <div class="skills-grid">
+
+        <!-- SIEM & Security Monitoring -->
+        <div class="skill-card">
+          <h3 class="skill-category">SIEM & Monitoring</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Splunk SIEM</span>
+            <span class="skill-tag">Wazuh SIEM/XDR</span>
+            <span class="skill-tag">Log Analysis</span>
+            <span class="skill-tag">Alert Investigation</span>
+            <span class="skill-tag">Event Correlation</span>
+            <span class="skill-tag">Threat Hunting</span>
+          </div>
+        </div>
+
+        <!-- Security Operations -->
+        <div class="skill-card">
+          <h3 class="skill-category">Security Operations</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Incident Triage</span>
+            <span class="skill-tag">Incident Documentation</span>
+            <span class="skill-tag">Alert Investigation</span>
+            <span class="skill-tag">Escalation Procedures</span>
+            <span class="skill-tag">MITRE ATT&CK</span>
+            <span class="skill-tag">Cyber Kill Chain</span>
+          </div>
+        </div>
+
+        <!-- Active Directory -->
+        <div class="skill-card">
+          <h3 class="skill-category">Active Directory</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Windows Server</span>
+            <span class="skill-tag">User & Group Management</span>
+            <span class="skill-tag">Organizational Units</span>
+            <span class="skill-tag">Group Policy (GPO)</span>
+            <span class="skill-tag">CIS Benchmarks</span>
+            <span class="skill-tag">Entra ID / Azure AD</span>
+          </div>
+        </div>
+
+        <!-- Network Analysis -->
+        <div class="skill-card">
+          <h3 class="skill-category">Network Analysis</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Wireshark</span>
+            <span class="skill-tag">Snort IDS/IPS</span>
+            <span class="skill-tag">pfSense Firewall</span>
+            <span class="skill-tag">TCP/IP</span>
+            <span class="skill-tag">DNS / DHCP</span>
+            <span class="skill-tag">Packet Analysis</span>
+          </div>
+        </div>
+
+        <!-- Threat Intelligence -->
+        <div class="skill-card">
+          <h3 class="skill-category">Threat Intelligence</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">VirusTotal</span>
+            <span class="skill-tag">JoeSandbox</span>
+            <span class="skill-tag">PhishTool</span>
+            <span class="skill-tag">Email Header Analysis</span>
+            <span class="skill-tag">IP / Hash Lookups</span>
+            <span class="skill-tag">OSINT Tools</span>
+          </div>
+        </div>
+
+        <!-- Vulnerability Management -->
+        <div class="skill-card">
+          <h3 class="skill-category">Vulnerability Management</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Nessus / Tenable</span>
+            <span class="skill-tag">OpenVAS</span>
+            <span class="skill-tag">Vulnerability Assessment</span>
+            <span class="skill-tag">Risk Identification</span>
+            <span class="skill-tag">Patch Awareness</span>
+          </div>
+        </div>
+
+        <!-- Linux Administration -->
+        <div class="skill-card">
+          <h3 class="skill-category">Linux Administration</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Ubuntu Server</span>
+            <span class="skill-tag">User & Group Management</span>
+            <span class="skill-tag">File Permissions</span>
+            <span class="skill-tag">Service Management</span>
+            <span class="skill-tag">Command Line</span>
+          </div>
+        </div>
+
+        <!-- Malware Analysis -->
+        <div class="skill-card">
+          <h3 class="skill-category">Malware Analysis</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Static Analysis</span>
+            <span class="skill-tag">Dynamic Analysis</span>
+            <span class="skill-tag">Sandbox Investigation</span>
+            <span class="skill-tag">Indicator Extraction</span>
+            <span class="skill-tag">Investigation Docs</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       CURRENT LEARNING JOURNEY SECTION
+       Shows recruiters you are actively growing — important for entry-level roles.
+       =================================================================== -->
+  <section id="learning" class="section" aria-label="Current learning journey">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-tag mono">03 // learning</span>
+        <h2 class="section-title">Current Learning Journey</h2>
+        <p class="section-subtitle">
+          I am continuously expanding my knowledge across these domains. My goal is to build practical,
+          demonstrable experience and secure a Junior SOC Analyst role.
+        </p>
+      </div>
+
+      <!-- Learning items displayed as a responsive grid of progress indicators -->
+      <div class="learning-grid">
+        <div class="learning-item">
+          <span class="learning-dot active" aria-hidden="true"></span>
+          <span>SIEM Investigations & Alert Triage</span>
+        </div>
+        <div class="learning-item">
+          <span class="learning-dot active" aria-hidden="true"></span>
+          <span>Threat Detection Workflows</span>
+        </div>
+        <div class="learning-item">
+          <span class="learning-dot active" aria-hidden="true"></span>
+          <span>Active Directory Security Hardening</span>
+        </div>
+        <div class="learning-item">
+          <span class="learning-dot active" aria-hidden="true"></span>
+          <span>Windows Server Administration</span>
+        </div>
+        <div class="learning-item">
+          <span class="learning-dot active" aria-hidden="true"></span>
+          <span>Linux Administration</span>
+        </div>
+        <div class="learning-item">
+          <span class="learning-dot active" aria-hidden="true"></span>
+          <span>Network Traffic Analysis</span>
+        </div>
+        <div class="learning-item">
+          <span class="learning-dot active" aria-hidden="true"></span>
+          <span>Malware Analysis</span>
+        </div>
+        <div class="learning-item">
+          <span class="learning-dot active" aria-hidden="true"></span>
+          <span>Vulnerability Management</span>
+        </div>
+        <div class="learning-item">
+          <span class="learning-dot active" aria-hidden="true"></span>
+          <span>SOC Operations Workflows</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PROJECTS / LABS SECTION
+       The most important section for recruiters — shows real hands-on work.
+       Projects are grouped by domain category.
+       Each project card has: title, category tag, bullet points of what you did.
+       =================================================================== -->
+  <section id="projects" class="section section-alt" aria-label="Lab projects">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-tag mono">04 // projects</span>
+        <h2 class="section-title">Lab Projects</h2>
+        <p class="section-subtitle">
+          Hands-on projects completed in a personal home lab environment.
+          Each project demonstrates practical skills relevant to SOC operations.
+        </p>
+      </div>
+
+      <!-- ---------------------------------------------------------------
+           CATEGORY: Active Directory & Windows Administration
+           --------------------------------------------------------------- -->
+      <div class="project-category">
+        <h3 class="project-category-title">
+          <span class="mono category-marker">›</span> Active Directory &amp; Windows Administration
+        </h3>
+        <div class="projects-grid">
+
+          <!-- PROJECT CARD -->
+          <article class="project-card" aria-label="Enterprise Browser Deployment project">
+            <div class="project-header">
+              <span class="project-tag">GPO Deployment</span>
+            </div>
+            <h4 class="project-title">Enterprise Browser Deployment via GPO</h4>
+            <ul class="project-points">
+              <li>Deployed software packages through Group Policy Objects</li>
+              <li>Configured software deployment policies on Windows Server</li>
+              <li>Verified package integrity before domain-wide deployment</li>
+              <li>Tested deployment to Active Directory client systems</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">Windows Server</span>
+              <span class="tool-tag">Active Directory</span>
+              <span class="tool-tag">GPO</span>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD -->
+          <article class="project-card" aria-label="Desktop Wallpaper Deployment project">
+            <div class="project-header">
+              <span class="project-tag">GPO Configuration</span>
+            </div>
+            <h4 class="project-title">Desktop Wallpaper Deployment via GPO</h4>
+            <ul class="project-points">
+              <li>Configured centralized wallpaper deployment policy</li>
+              <li>Utilised shared network resources for asset delivery</li>
+              <li>Managed file permissions and access controls</li>
+              <li>Applied and verified settings across domain clients</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">Windows Server</span>
+              <span class="tool-tag">GPO</span>
+              <span class="tool-tag">NTFS Permissions</span>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD -->
+          <article class="project-card" aria-label="Active Directory Administration Lab project">
+            <div class="project-header">
+              <span class="project-tag">AD Administration</span>
+            </div>
+            <h4 class="project-title">Active Directory Administration Lab</h4>
+            <ul class="project-points">
+              <li>Created and managed users, groups, and security principals</li>
+              <li>Configured Organisational Units (OUs) for structured management</li>
+              <li>Applied Group Policy Objects to enforce security settings</li>
+              <li>Practised account administration and lifecycle tasks</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">Active Directory</span>
+              <span class="tool-tag">Windows Server</span>
+              <span class="tool-tag">PowerShell</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ---------------------------------------------------------------
+           CATEGORY: Linux Administration
+           --------------------------------------------------------------- -->
+      <div class="project-category">
+        <h3 class="project-category-title">
+          <span class="mono category-marker">›</span> Linux Administration
+        </h3>
+        <div class="projects-grid">
+
+          <article class="project-card" aria-label="Ubuntu Server Account Recovery project">
+            <div class="project-header">
+              <span class="project-tag">Linux Recovery</span>
+            </div>
+            <h4 class="project-title">Ubuntu Server Account Recovery</h4>
+            <ul class="project-points">
+              <li>Accessed recovery options through GRUB bootloader</li>
+              <li>Identified user account information in the system</li>
+              <li>Reset account credentials securely</li>
+              <li>Restored administrative access to the server</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">Ubuntu Server</span>
+              <span class="tool-tag">GRUB</span>
+              <span class="tool-tag">Linux CLI</span>
+            </div>
+          </article>
+
+          <article class="project-card" aria-label="Linux System Administration project">
+            <div class="project-header">
+              <span class="project-tag">Linux Admin</span>
+            </div>
+            <h4 class="project-title">Linux System Administration Lab</h4>
+            <ul class="project-points">
+              <li>User and group management via command line</li>
+              <li>File permissions management using chmod/chown</li>
+              <li>System service administration (start, stop, enable)</li>
+              <li>Command-line operations and shell scripting fundamentals</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">Ubuntu Linux</span>
+              <span class="tool-tag">Bash</span>
+              <span class="tool-tag">systemd</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ---------------------------------------------------------------
+           CATEGORY: Network Analysis
+           --------------------------------------------------------------- -->
+      <div class="project-category">
+        <h3 class="project-category-title">
+          <span class="mono category-marker">›</span> Network Analysis
+        </h3>
+        <div class="projects-grid">
+
+          <article class="project-card" aria-label="HTTP Traffic Analysis project">
+            <div class="project-header">
+              <span class="project-tag">Traffic Analysis</span>
+            </div>
+            <h4 class="project-title">HTTP Traffic Analysis Using Wireshark</h4>
+            <ul class="project-points">
+              <li>Captured live network traffic in a lab environment</li>
+              <li>Analysed DNS requests and responses in packet captures</li>
+              <li>Examined TCP three-way handshake processes</li>
+              <li>Investigated unencrypted HTTP communications</li>
+              <li>Demonstrated how plaintext HTTP exposes transmitted data</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">Wireshark</span>
+              <span class="tool-tag">TCP/IP</span>
+              <span class="tool-tag">DNS</span>
+              <span class="tool-tag">HTTP</span>
+            </div>
+          </article>
+
+          <article class="project-card" aria-label="TCP/IP Protocol Analysis project">
+            <div class="project-header">
+              <span class="project-tag">Protocol Analysis</span>
+            </div>
+            <h4 class="project-title">TCP/IP Protocol Analysis Lab</h4>
+            <ul class="project-points">
+              <li>Analysed packet flows across a simulated network</li>
+              <li>Examined TCP session establishment and teardown</li>
+              <li>Investigated protocol behaviour under different conditions</li>
+              <li>Documented network communication processes</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">Wireshark</span>
+              <span class="tool-tag">TCP/IP</span>
+              <span class="tool-tag">pfSense</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ---------------------------------------------------------------
+           CATEGORY: Malware Analysis
+           --------------------------------------------------------------- -->
+      <div class="project-category">
+        <h3 class="project-category-title">
+          <span class="mono category-marker">›</span> Malware Analysis
+        </h3>
+        <div class="projects-grid">
+
+          <article class="project-card" aria-label="VirusTotal Malware Investigation project">
+            <div class="project-header">
+              <span class="project-tag">Threat Intelligence</span>
+            </div>
+            <h4 class="project-title">Malware Investigation Using VirusTotal</h4>
+            <ul class="project-points">
+              <li>Examined file reputation data across multiple AV engines</li>
+              <li>Reviewed detection results and vendor classifications</li>
+              <li>Analysed file characteristics and metadata</li>
+              <li>Documented findings in a structured investigation report</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">VirusTotal</span>
+              <span class="tool-tag">OSINT</span>
+              <span class="tool-tag">Hash Analysis</span>
+            </div>
+          </article>
+
+          <article class="project-card" aria-label="Joe Sandbox Analysis project">
+            <div class="project-header">
+              <span class="project-tag">Sandbox Analysis</span>
+            </div>
+            <h4 class="project-title">Malware Sandbox Analysis via Joe Sandbox</h4>
+            <ul class="project-points">
+              <li>Investigated suspicious files in a controlled sandbox environment</li>
+              <li>Reviewed behavioural indicators of compromise (IOCs)</li>
+              <li>Examined execution activity and process trees</li>
+              <li>Documented observations and analyst conclusions</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">JoeSandbox</span>
+              <span class="tool-tag">Dynamic Analysis</span>
+              <span class="tool-tag">IOC Extraction</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ---------------------------------------------------------------
+           CATEGORY: SIEM & Security Monitoring
+           --------------------------------------------------------------- -->
+      <div class="project-category">
+        <h3 class="project-category-title">
+          <span class="mono category-marker">›</span> SIEM &amp; Security Monitoring
+        </h3>
+        <div class="projects-grid">
+
+          <article class="project-card" aria-label="Security Event Investigation Lab project">
+            <div class="project-header">
+              <span class="project-tag">SIEM Investigation</span>
+            </div>
+            <h4 class="project-title">Security Event Investigation Labs</h4>
+            <ul class="project-points">
+              <li>Reviewed security events and alerts in SIEM platforms</li>
+              <li>Investigated triggered alerts and correlated log data</li>
+              <li>Documented findings using a structured analyst workflow</li>
+              <li>Practised escalation decision-making processes</li>
+            </ul>
+            <div class="project-tools">
+              <span class="tool-tag">Splunk</span>
+              <span class="tool-tag">Wazuh</span>
+              <span class="tool-tag">Log Analysis</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       CONTACT SECTION
+       Keep this simple. Name the platforms, provide links.
+       DO NOT include a contact form — forms require server-side processing
+       which is a security risk on a static site (spam, injection, etc.)
+       =================================================================== -->
+  <section id="contact" class="section" aria-label="Contact">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-tag mono">05 // contact</span>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">
+          Interested in cybersecurity, SOC operations, or collaboration opportunities?
+          Connect with me through any of the platforms below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- EMAIL — replace your-email@example.com with your real address -->
+        <a href="mailto:your-email@example.com" class="contact-card" aria-label="Send email">
+          <div class="contact-icon" aria-hidden="true">✉</div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">your-email@example.com</div>
+        </a>
+
+        <!-- LINKEDIN — replace # with your actual LinkedIn profile URL -->
+        <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer"
+          class="contact-card" aria-label="LinkedIn profile (opens in new tab)">
+          <!--
+            rel="noopener noreferrer" is a SECURITY measure:
+            noopener  → prevents the new tab from accessing your page via window.opener (tab-napping attack)
+            noreferrer → prevents your URL from being sent in the HTTP Referer header to LinkedIn
+          -->
+          <div class="contact-icon" aria-hidden="true">in</div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">Connect on LinkedIn</div>
+        </a>
+
+        <!-- GITHUB — replace the URL with your actual GitHub profile -->
+        <a href="https://github.com/digdeflab-bsd" target="_blank" rel="noopener noreferrer"
+          class="contact-card" aria-label="GitHub profile (opens in new tab)">
+          <div class="contact-icon" aria-hidden="true">&lt;/&gt;</div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">digdeflab-bsd</div>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       FOOTER: Simple copyright notice. Year updates automatically via JS.
+       =================================================================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="footer-text">
+        <!-- id="footer-year" is used by script.js to inject the current year automatically -->
+        &copy; <span id="footer-year"></span> DigDefLab · Built with purpose. Deployed securely.
+      </p>
+      <p class="footer-mono mono">
+        <!-- Decorative terminal-style line — reinforces the security analyst identity -->
+        [ status: monitoring · threat_level: low · uptime: continuous ]
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       JAVASCRIPT: Loaded at the end of <body> so the HTML loads first,
+       then scripts enhance it. This is called "progressive enhancement."
+       The defer attribute means the script downloads in parallel but
+       executes only after the full HTML is parsed — faster page load.
+       =================================================================== -->
+  <script src="js/script.js" defer></script>
+
+</body>
+</html>

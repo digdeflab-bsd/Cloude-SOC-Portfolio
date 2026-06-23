@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sitemap.xml
+  ===========
+  A sitemap tells search engines about the pages on your site
+  so they can index them faster and more accurately.
+
+  For a single-page portfolio, there is only one URL.
+
+  IMPORTANT: Replace "https://your-domain-here.com" with your actual
+  Cloudflare Pages URL before deploying.
+  Example: https://digdeflab.pages.dev
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <!-- loc: the full URL of your page -->
+    <loc>https://your-domain-here.com/</loc>
+    <!-- lastmod: when this page was last meaningfully updated (YYYY-MM-DD) -->
+    <lastmod>2025-07-01</lastmod>
+    <!-- changefreq: how often you expect the content to change -->
+    <changefreq>monthly</changefreq>
+    <!-- priority: 1.0 = highest importance (this is the only page) -->
+    <priority>1.0</priority>
+  </url>
+</urlset>
